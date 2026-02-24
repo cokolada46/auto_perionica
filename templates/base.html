@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="/static/bootstrap-5.3.2/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="/static/fontawesome-free-6.5.1/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="/static/css/style.css">
+    <title>AUTO PERIONICA</title>
+</head>
+<body>
+    {% block content %}
+
+    
+
+    {% endblock %}
+
+    <script src="/static/bootstrap-5.3.2/js/bootstrap.js"></script>
+    <script src="/static/fontawesome-free-6.5.1/js/all.js"></script>
+    <script src="/static/jquery-3.7.1.js"></script>
+
+<script>
+  const deleteModalDB_K_R = document.getElementById('obrisiModalDB-K-R');
+  
+  deleteModalDB_K_R.addEventListener('show.bs.modal', function (event) {
+    
+    const button = event.relatedTarget;
+    
+    
+    const korisnikId = button.getAttribute('data-id');
+    const ime = button.getAttribute('data-ime');
+    const prezime = button.getAttribute('data-prezime');
+    
+    
+    const modalBody = deleteModalDB_K_R.querySelector('#modalBodyText');
+    modalBody.textContent = `Da li ste sigurni da želite da obrišete korisnika ${ime} ${prezime} iz baze (korisnici) i (radnici)?`;
+    
+    
+    const form = deleteModalDB_K_R.querySelector('#deleteForm');
+    form.action = `/radnik_brisanje/${korisnikId}`;
+  });
+</script>
+
+<script>
+  const deleteModalDB_R = document.getElementById('obrisiModalDB-R');
+  
+  deleteModalDB_R.addEventListener('show.bs.modal', function (event) {
+    
+    const button = event.relatedTarget;
+    
+    
+    const korisnikId = button.getAttribute('data-id');
+    const ime = button.getAttribute('data-ime');
+    const prezime = button.getAttribute('data-prezime');
+    
+    
+    const modalBody = deleteModalDB_R.querySelector('#modalBodyText');
+    modalBody.textContent = `Da li ste sigurni da želite da obrišete radnika ${ime } ${prezime} iz baze?`;
+    
+    
+    const form = deleteModalDB_R.querySelector('#deleteForm');
+    form.action = `/radnik_brisanje/${korisnikId}`;
+  });
+</script>
+
+  <script>
+    const deleteModalDB_KL_K = document.getElementById('obrisiModalDB-KL-K');
+  
+    deleteModalDB_KL_K.addEventListener('show.bs.modal', function (event) {
+    
+    const button = event.relatedTarget;
+    
+    
+    const korisnikId = button.getAttribute('data-id');
+    const ime = button.getAttribute('data-ime');
+    const prezime = button.getAttribute('data-prezime');
+    
+    
+    const modalBody = deleteModalDB_KL_K.querySelector('#modalBodyText');
+    modalBody.textContent = `Da li ste sigurni da želite da obrišete korisnika ${ime} ${prezime} iz baze (korisnici) i (klijenti)?`;
+    
+    
+    const form = deleteModalDB_KL_K.querySelector('#deleteForm');
+    form.action = `/klijent_brisanje/${korisnikId}`;
+  });
+</script>
+
+<script>
+  const deleteModalDB_KL = document.getElementById('obrisiModalDB-KL');
+  
+  deleteModalDB_KL.addEventListener('show.bs.modal', function (event) {
+    
+    const button = event.relatedTarget;
+    
+    
+    const korisnikId = button.getAttribute('data-id');
+    const ime = button.getAttribute('data-ime');
+    const prezime = button.getAttribute('data-prezime');
+    
+    
+    const modalBody = deleteModalDB_KL.querySelector('#modalBodyText');
+    modalBody.textContent = `Da li ste sigurni da želite da obrišete radnika ${ime } ${prezime} iz baze?`;
+    
+    
+    const form = deleteModalDB_KL.querySelector('#deleteForm');
+    form.action = `/klijent_brisanje/${korisnikId}`;
+  });
+</script>
+
+
+<script>
+  const deleteModalDB_Obrisi_Radnik_Klijent = document.getElementById('obrisiModalDB-Obrisi-Radnik_Klijent');
+  
+  deleteModalDB_Obrisi_Radnik_Klijent.addEventListener('show.bs.modal', function (event) {
+    
+    const button = event.relatedTarget;
+    
+    
+    const id_prvi = button.getAttribute('data-id-prvi');
+    const ime = button.getAttribute('data-ime');
+    const prezime = button.getAttribute('data-prezime');
+    const id_drugi = button.getAttribute('data-id-drugi')
+    
+   
+    const modalBody = deleteModalDB_Obrisi_Radnik_Klijent.querySelector('#modalBodyText');
+    modalBody.textContent = `Da li ste sigurni da želite da obrišete korisnika ${ime} ${prezime} iz baze`;
+    
+    
+    const form = deleteModalDB_Obrisi_Radnik_Klijent.querySelector('#deleteForm');
+    form.action = `/radnik_klijent_brisanje/${id_prvi}/${id_drugi}`;
+  });
+</script>
+
+
+
+    <script> 
+    $("#slika").on("change", function (e) { 
+      var reader = new FileReader(); 
+      const file = e.target.files[0]; 
+      reader.onload = function (e) { 
+        $("#slika-pregled").attr("src", e.target.result); 
+      }; 
+      reader.readAsDataURL(file); 
+    }); 
+</script> 
+</body>
+</html>

@@ -1,0 +1,184 @@
+nikolamitic@gmail.com Nikola
+stefanstefanovic@gmail.com Stefan
+pavlemilosevic@gmail.com Pavle
+
+CREATE TABLE `korisnici` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `ime` varchar(100) NOT NULL,
+  `prezime` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `lozinka` varchar(255) NOT NULL,
+  `rola` varchar(50) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=45 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+
+
+
+CREATE TABLE `klijenti` (
+  `id` int(11) NOT NULL,
+  `ime` varchar(100) NOT NULL,
+  `prezime` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `slika` varchar(255) NOT NULL,
+  `datum_rodjenja` date NOT NULL,
+  `telefon` varchar(20) NOT NULL,
+  `drzava` varchar(100) NOT NULL,
+  `adresa` varchar(100) NOT NULL,
+  `grad` varchar(100) NOT NULL,
+  `postanski_broj` varchar(100) NOT NULL,
+  `vozila` varchar(255) NOT NULL,
+  `registracija` varchar(255) NOT NULL,
+  `tip_vozila` varchar(255) NOT NULL,
+  KEY `fk_klijenti_korisnici` (`id`),
+  CONSTRAINT `fk_klijenti_korisnici` FOREIGN KEY (`id`) REFERENCES `korisnici` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+
+
+CREATE TABLE `radnici` (
+  `id` int(11) NOT NULL,
+  `ime` varchar(100) NOT NULL,
+  `prezime` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `slika` varchar(255) NOT NULL,
+  `datum_rodjenja` date NOT NULL,
+  `telefon` varchar(20) NOT NULL,
+  `datum_zaposlenja` date NOT NULL,
+  `pozicija` varchar(100) NOT NULL,
+  `radno_vreme` varchar(100) NOT NULL,
+  `plata` varchar(100) NOT NULL,
+  `grad` varchar(100) NOT NULL,
+  `status` varchar(100) NOT NULL,
+  `napomena` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`),
+  CONSTRAINT `fk_radnici_korisnici` FOREIGN KEY (`id`) REFERENCES `korisnici` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+
+
+CREATE TABLE `radnik_klijent` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `radnik_id` int(11) NOT NULL,
+  `klijent_id` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `unique_radnik_klijent` (`radnik_id`,`klijent_id`),
+  KEY `fk_klijent_radnik` (`klijent_id`),
+  CONSTRAINT `fk_klijent_radnik` FOREIGN KEY (`klijent_id`) REFERENCES `klijenti` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_radnik_klijent` FOREIGN KEY (`radnik_id`) REFERENCES `radnici` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=57 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+
+
+SELECT * FROM korisnici;
+SELECT * FROM klijenti;
+SELECT * FROM radnici;
+SELECT * FROM radnik_klijent;
+
+
+INSERT INTO korisnici (ime, prezime, email, lozinka, rola)
+VALUES (
+    'Marko',
+    'Markovic',
+    'marko@email.com',
+    '$2y$10$hashedpasswordhere',
+    'Klijent'
+);
+
+
+
+Get the new ID:
+
+SELECT LAST_INSERT_ID();
+
+Assume it returns 45, id, in insert will be 45
+
+INSERT INTO klijenti (
+    id,
+    ime,
+    prezime,
+    email,
+    slika,
+    datum_rodjenja,
+    telefon,
+    drzava,
+    adresa,
+    grad,
+    postanski_broj,
+    vozila,
+    registracija,
+    tip_vozila
+)
+VALUES (
+    45,
+    'Marko',
+    'Markovic',
+    'marko@email.com',
+    'default.jpg', if empty use placeholder.png
+    '1995-06-15',
+    '061-2345-678',
+    'Srbija',
+    'Nemanjina 10',
+    'Beograd',
+    '11000',
+    'BMW',
+    'BG-123-AB',
+    'Automobil'
+);
+
+INSERT INTO korisnici (ime, prezime, email, lozinka, rola)
+VALUES (
+    'Ana',
+    'Jovanovic',
+    'ana@email.com',
+    '$2y$10$hashedpasswordhere',
+    'Radnik'
+);
+
+SELECT LAST_INSERT_ID();
+
+Assume it returns 46, id, in insert will be 46
+
+INSERT INTO radnici (
+    id,
+    ime,
+    prezime,
+    email,
+    slika,
+    datum_rodjenja,
+    telefon,
+    datum_zaposlenja,
+    pozicija,
+    radno_vreme,
+    plata,
+    grad,
+    status,
+    napomena
+)
+VALUES (
+    46,
+    'Ana',
+    'Jovanovic',
+    'ana@email.com',
+    'default.jpg', if empty use placeholder.png
+    '1990-04-10',
+    '062-9876-543',
+    '2023-01-01',
+    'Menadzer',
+    '8:30-12:30',
+    '1000',
+    'Novi Sad',
+    'Aktivan',
+    'Bez napomene'
+);
+
+
+INSERT INTO radnik_klijent (radnik_id, klijent_id)
+VALUES (46, 45);
+
+
+DELETE FROM korisnici WHERE id = 45;
+
+This will delete:
+
+korisnik
+
+klijent
+
+radnik_klijent rows

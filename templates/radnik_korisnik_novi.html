@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container col-lg-2 col-lg-12">
+    <div id="naslov-tabla" class="my-5" style="border-color: white; background-color: #1E1E1E;">
+    <div style="color: #D97757;">
+    <h3>Dodavanje Radnika</h3>
+    </div>
+    </div>
+
+    <form action="{{ url_for('render_radnik_korisnik_novi', id=korisnik.id) }}" method="POST" enctype="multipart/form-data">
+        <div id="naslov-tabla" class="container ms-3" style="color: white; border: 1px solid #1E1E1E;;">
+            <h4>Opšte Informacije</h4>
+        </div>
+        <div class="form-group">
+            <label for="ime" id="label">Ime</label>
+            <input id="opcija" type="text" class="form-control" name="ime" value={{ korisnik.ime }} required readonly>
+        </div>
+        <div class="form-group">
+            <label for="prezime" id="label">Prezime</label>
+            <input id="opcija" type="text" class="form-control" name="prezime" value={{ korisnik.prezime }} required readonly>
+        </div>
+        <div class="form-group">
+            <label for="email" id="label">Email</label>
+            <input id="opcija" type="text" class="form-control" name="email" value= {{ korisnik.email }} required readonly>
+        </div>
+        
+        <div class="form-group"> 
+                <label for="slika"> 
+
+                <img id="slika-pregled" src="{{ url_for('static', filename='images/placeholder.png') }}" /> 
+                </label> 
+                <label for="slika" id="dugme" class="btn">Odaberi sliku</label> 
+                <input type="file" accept="image/*" class="custom-file-input" hidden 
+                id="slika" name="slika"> 
+        </div> 
+        <div class="form-group w-25">
+            <label for="datum_rodjenja" id="label">Datum rođenja</label>
+            <input id="opcija" type="date" class="form-control" name="datum_rodjenja" required>
+        </div>
+        <div class="form-group">
+            <label for="telefon" id="label">Telefon</label>
+            <input id="opcija" type="text" class="form-control" name="telefon" placeholder="063-3124-519" required>
+        </div>
+
+        <div id="naslov-tabla" class="container ms-3 mt-5" style="color: white; border: 1px solid #1E1E1E;;">
+            <h4>Zaposlenje</h4>
+        </div>
+
+        <div class="form-group w-25">
+            <label for="datum_zaposlenja" id="label">Datum zaposlenja</label>
+            <input id="opcija" type="date" class="form-control" name="datum_zaposlenja" required>
+        </div>
+
+        <div class="form-group">
+            <label for="pozicija" id="label">Pozicija</label>
+            <select id="opcija" name="pozicija" class="form-control" required>
+                <option selected disabled>Izaberite poziciju</option>
+                <option value="Perač">Perač</option>
+                <option value="Polirač">Polirač</option>
+                <option value="Usisivač">Usisivač</option>
+            </select>
+        </div>
+            <div class="form-group">
+                <label for="radno_vreme" id="label">Radno vreme</label>
+                <select id="opcija" name="radno_vreme" class="form-control" required>
+                    <option selected disabled>Izaberite radno vreme</option>
+                    <option value="8:30-13:30">8:30-13:30</option>
+                    <option value="12:30-17:30">12:30-17:30</option>
+                    <option value="17:30-22:30">17:30-22:30</option>
+                </select>
+            </div>
+
+         <div class="form-group w-25">
+            <label for="plata" id="label">Plata</label>
+            <input id="opcija" type="number" class="form-control" name="plata" min="100" max="99999" step="100" placeholder="Unesite platu radnika" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="grad" id="label">Mesto perionice</label>
+            <select id="opcija" name="grad" class="form-control" required>
+                <option selected disabled>Izaberite grad</option>
+                <option value="Beograd">Beograd</option>
+                <option value="Novi Sad">Novi Sad</option>
+                <option value="Niš">Niš</option>
+                <option value="Suspendovan">Kragujevac</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="status" id="label">Status</label>
+            <select id="opcija" name="status" class="form-control" required>
+                <option selected disabled>Izaberite status</option>
+                <option value="Aktivan">Aktivan</option>
+                <option value="Na odmoru">Na odmoru</option>
+                <option value="Bolovanje">Bolovanje</option>
+                <option value="Suspendovan">Suspendovan</option>
+                <option value="Otpušten">Otpušten</option>
+                <option value="Neaktivan">Neaktivan</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="napomena" id="label">Napomena</label>
+            <textarea id="opcija" class="form-control" name="napomena" placeholder="Unesite napomenu..." rows="3"></textarea>
+        </div>
+
+        <div id="naslov-tabla" class="container ms-3 mt-5" style="color: white; border: 1px solid #1E1E1E;;">
+            <h4>Klijenti</h4>
+        </div>
+
+    <div class="form-group">
+        <label id="label">Broj klijenata</label>
+            <input
+                style="background-color: #292929; color: white;"
+                id="broj_klijenata"
+                type="number"
+                class="form-control w-25"
+                min="0"
+                step="1"
+                value="0"
+            >
+    </div>
+
+    <div id="klijent-select-container"></div>
+        <input type="submit" id="dugme" value="Sacuvaj" class="btn mt-4 mb-5 d-block mx-auto w-80">
+    </form>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const brojInput = document.getElementById("broj_klijenata");
+    const container = document.getElementById("klijent-select-container");
+
+    
+    const selectTemplate = `
+        <div class="form-group mt-2">
+            <label id="label" class="label">Klijent</label>
+            <select id="opcija" name="klijent_id[]" class="form-control" required>
+                <!--<option value="" disabled selected>
+                    Izaberite klijenta
+                </option> -->
+                {% for klijent in klijenti %}
+                <option value="{{ klijent.id }}">
+                    ID: {{ klijent.id }} | {{ klijent.ime }} {{ klijent.prezime }} | ({{ klijent.email }}) | Telefon: {{ klijent.telefon }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    `;
+
+    brojInput.addEventListener("input", function () {
+        const broj = parseInt(brojInput.value) || 0;
+
+        
+        container.innerHTML = "";
+
+        
+        for (let i = 0; i < broj; i++) {
+            container.insertAdjacentHTML("beforeend", selectTemplate);
+        }
+    });
+});
+</script>
+
+{% endblock %}

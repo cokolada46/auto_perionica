@@ -1,0 +1,218 @@
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #292929 inset;
+    -webkit-text-fill-color: white;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.logo{
+    width: 600px;
+    height: 80% !important;
+}
+
+body{
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+    background-color: #545454;
+}
+
+#navbar{
+    background-color: #292929;
+}
+
+/* svi dugmici */
+#dugme{
+    background-color: #1E1E1E;
+    color: white;
+    border: 1px solid white;
+    height: 40px;
+    border-radius: 10px;
+    text-align: center;
+
+}
+#dugme:hover{
+    background-color: #292929;
+    color: #D97757;
+    border-color: #D97757;
+    text-align: center;
+
+}
+
+#prvi-stil{
+    
+    background-color: #1E1E1E;
+    height: max-content;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    margin-left: auto;
+    margin-right: auto;
+    /* ne treba height jer postoji div container */
+}
+
+#prvi-stil.login-stil {
+    height: 250px !important;
+}
+
+#drugi-stil{
+    background-color: #292929; 
+    height: 25px; 
+    border-top-right-radius: 10px; 
+    border-top-left-radius: 10px; 
+    color: gray; 
+    padding-left: 7px; 
+    font-size: 20px;
+    
+}
+
+#korisnici-tabla{
+    width: 100%;
+    margin-top: 20px;
+    padding: 40px;
+}
+
+#naslov-tabla{
+    width: fit-content;
+    
+    padding-top: 10px;
+    padding-left: 10px;
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-bottom: 15px;
+
+    border: 1px solid white;
+    
+}
+
+
+
+#tabla-th th{
+    background-color: #1E1E1E;
+    color:  white;;
+}
+
+#tabla-td td{
+    
+    background-color: #1E1E1E;
+    color: lightgray;
+}
+
+#table{
+    
+}
+
+#label{
+    color: black;
+    font-weight: bold;
+}
+
+#opcija{
+    background-color: #292929; 
+    color: white;
+}
+
+#opcija::placeholder {
+    color: lightgray;
+}
+
+/* Modals used in korisnici.html: split backgrounds for modal body and footer */
+.korisnici-modal .modal-body {
+    background-color: #292929;
+    color: #ffffff;
+}
+.korisnici-modal .modal-footer {
+    background-color: #1E1E1E;
+}
+
+/* kada editujemo sliku */
+#slika-pregled { 
+ height: 150px; 
+ width: 150px; 
+ border-radius: 150px; 
+ background-color: #999999; 
+ object-fit: cover; 
+ margin-top: 20px;
+ margin-bottom: 20px;
+} 
+
+/* slika koja se pojavluje umanjena u /radnici ili /korisnici */
+#velicina-slike {
+    width: 50px;
+    height: 50px;
+    overflow: hidden;
+    border-radius: 30px;
+    
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#velicina-slike img {
+    width: 120%;
+    height: 120%;
+    object-fit: cover;          /* crop to fill while preserving aspect ratio */
+    object-position: center center; /* show image center instead of top-left */
+    display: block;
+}
+/* ------- */
+#placeholder-png{
+    background-color: #999999
+}
+
+@media (max-width: 1600px) {
+    
+    #prva-tabela {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .w-45{
+        width: 100% !important;
+    }
+    #druga-tabela {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .w-54{
+        width: 100% !important;
+    }
+}
+
+/* utility: width 80% */
+.w-80 {
+    width: 80% !important;
+}
+
+.w-50 {
+    width: 50% !important;
+}
+
+.w-45 {
+    width: 45% !important;
+}
+
+.w-54 {
+    width: 54% !important;
+}
+
+.w-25 {
+    width: 25% !important;
+}
+
+/* page-specific submit fixer for korisnik_izmena */
+
+
+.h-25 {
+    height: 25% !important;
+}
+
+.h-1 {
+    height: 0.1% !important;
+}
+
+/* za tabele radnici i klijenti*/
+

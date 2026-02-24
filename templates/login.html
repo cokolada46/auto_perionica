@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+    <div class="row justify-content-center my-5">
+        <img src="/static/images/logo.png" class="logo">
+    </div>
+    <div id="prvi-stil" class="w-50 login-stil">
+    <div id="drugi-stil">
+        <span style="padding-right: 5px;">●</span>
+        <span style="padding-right: 5px;">●
+        </span>● 
+    </div>
+    <div class="row justify-content-center">
+    
+        <div class="w-80 mt-2">
+            <form action="/login" method="POST">
+                <div class="form-group">
+                    <label style="color:gray">Email adresa</label>
+                    <input id="opcija" type="email" id="inputEmail" name="email" placeholder="emailadresa@example.com" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label style="color:gray">Lozinka</label>
+                    <input id="opcija" type="password" id="inputPassword" name="lozinka" placeholder="********" class="form-control" required>
+                </div>
+                
+                <input type="submit" id="dugme" class="btn mt-4 d-block mx-auto w-80" role="button" value="Prijavi se">
+                
+            </form>
+            <!--<a href="{{ url_for('render_korisnici') }}">Privremeni login</a> -->
+        </div>
+    </div>
+    </div>
+    
+</div>
+
+{% endblock %}

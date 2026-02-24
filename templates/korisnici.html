@@ -1,0 +1,473 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<nav class="navbar navbar-expand-lg navbar-dark" id="navbar">
+  <a class="navbar-brand" href="#">Auto Perionica</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item active">
+        <a class="nav-link" href={{ url_for('render_korisnici') }}>Korisnici <span class="sr-only">(current)</span></a>
+      </li>
+      <li class="nav-item active">
+        <a class="nav-link" href={{ url_for('render_radnici') }}>Radnici</a>
+      </li>
+      <li class="nav-item active">
+        <a class="nav-link" href={{ url_for('render_klijenti') }}>Klijenti</a>
+      </li>
+     
+    </ul>
+    
+    <form class="form-inline my-2 my-lg-0 ms-auto">
+      <a href="{{ url_for('logout') }}" class="btn btn-primary" style="background-color: #292929; border-color: gray;">
+        <i class="fa-solid fa-right-from-bracket" ></i>
+        
+      </a>
+    </form>
+ 
+  </div>
+</nav>
+
+<div class="container">
+{% if (rola == 'Administrator') %}
+  <div class="row my-5 justify-content-end">
+    
+    <a href="{{ url_for('render_korisnik_novi', next=request.path) }}" id="dugme" role="button" class="btn">Dodaj korisnika</a>
+  </div>
+{% else %}
+<div class="mt-5">
+</div>
+{% endif %}
+
+{% if (rola == 'Administrator') %}
+<div id="prvi-stil">
+<div id="drugi-stil">
+<span style="padding-right: 5px;">●</span>
+<span style="padding-right: 5px;">●
+</span>●
+</div>
+<div id="korisnici-tabla" class="mt-0">
+  <form action="{{ url_for('render_korisnici') }}" method="POST">
+    <input type="radio" name="check" value="ID-pretraga" class="me-1" {% if sort_mode == 0 %}checked{% endif %} required><span class="text-white me-2"> ID</span>
+    <input type="radio" name="check" value="Rola-pretraga" class="me-1" {% if sort_mode == 1 %}checked{% endif %}><span class="text-white me-2"> Rola</span>
+    <input type="submit" id="dugme" value="Pretrazi" class="btn mt-0 h-1 mx-auto w-10">
+  </form>
+  
+  <div class="row">
+    
+  </br>
+    <div id="naslov-tabla" class="mt-3">
+    <div style="color: #D97757;">
+    <h3>Korisnici iz baze</h3>
+    </div>
+    </div>
+    <table class="table">
+      
+        <tr id="tabla-th">
+          <th scope="col">Ime</th>
+          <th scope="col">Prezime</th>
+          <th scope="col">Email</th>
+          <th scope="col">Rola</th>
+          <th scope="col">Akcija</th>
+        </tr>
+      
+      <tbody>
+       
+        {% for korisnik in korisnici %}
+        <tr id="tabla-td">
+          <td>{{korisnik.ime}}</td>
+          <td>{{korisnik.prezime}}</td>
+          <td>{{korisnik.email}}</td>
+          <td>{{korisnik.rola}}</td>
+          <td class="d-flex">
+            <div class="d-flex flex-column">
+            <a href="{{ url_for('korisnik_izmena', id=korisnik.id)}}" role="button" class="text-warning mx-3" title="Izmeni">
+              <i class="fa-solid fa-gears"></i>
+            </a>
+            
+             {% if korisnik.rola == 'Administrator' %}
+            <button type="button" class="btn btn-link text-danger mx-1 p-0" data-bs-toggle="modal" data-bs-target="#obrisiModalDB{{korisnik.id}}" title="Obrisi">
+              <i class="fa-solid fa-user-minus"></i>
+            </button>
+              {% elif korisnik.rola == 'Radnik' %}
+              <button type="button" class="btn btn-link text-danger mx-1 p-0" data-bs-toggle="modal" data-bs-target="#obrisiModalDB-K-R{{korisnik.id}}" title="Obrisi">
+                <i class="fa-solid fa-user-minus"></i>
+              </button>
+              {% elif korisnik.rola == 'Klijent' %}
+              <button type="button" class="btn btn-link text-danger mx-1 p-0" data-bs-toggle="modal" data-bs-target="#obrisiModalDB-KL-K{{korisnik.id}}" title="Obrisi">
+              <i class="fa-solid fa-user-minus"></i>
+            </button>
+              {% endif %}
+              
+            </div>
+          </td>
+        </tr>
+
+        
+        <div class="modal fade korisnici-modal" id="obrisiModalDB{{korisnik.id}}" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-body">
+                Da li ste sigurni da želite da obrišete korisnika {{ korisnik.ime }} {{ korisnik.prezime }} iz baze?
+              </div>
+              <div class="modal-footer">
+                <form action="{{ url_for('korisnik_brisanje', id=korisnik.id) }}" method="POST" class="m-0">
+                  <button type="submit" class="btn btn-success">Potvrdi</button>
+                  <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Otkazi</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+         
+         <div class="modal fade korisnici-modal" id="obrisiModalDB-K-R{{korisnik.id}}" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-body">
+                Da li ste sigurni da želite da obrišete korisnika {{ korisnik.ime }} {{ korisnik.prezime }} iz baze (korisnici) i (radnici)?
+              </div>
+              <div class="modal-footer">
+                <form action="{{ url_for('radnik_brisanje', id=korisnik.id) }}" method="POST" class="m-0">
+                  <input type="hidden" name="action" value="obrisi_radnika_korisnika">
+                  <button type="submit" class="btn btn-success">Potvrdi</button>
+                  <input type="hidden" name="next" value="korisnici"> <!-- Redirect back to korisnici.html -->
+                  <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Otkazi</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="modal fade korisnici-modal" id="obrisiModalDB-KL-K{{korisnik.id}}" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-body">
+                Da li ste sigurni da želite da obrišete korisnika {{ korisnik.ime }} {{ korisnik.prezime }} iz baze (korisnici) i (klijenti)?
+              </div>
+              <div class="modal-footer">
+                <form action="{{ url_for('klijent_brisanje', id=korisnik.id) }}" method="POST" class="m-0">
+                  <input type="hidden" name="action" value="obrisi_klijenta_korisnika">
+                  <input type="hidden" name="next" value="korisnici">  <!--Redirect back to korisnici.html -->
+                  <button type="submit" class="btn btn-success">Potvrdi</button>
+                  <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Otkazi</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+        
+      </tbody>
+    </table>
+    <nav class="mb-3">
+      <ul class="pagination justify-content-center mt-0 m-0">
+          <li class="page-item {% if strana == 1 %} disabled {% endif %}">
+              <a id="dugme" class="page-link" href="{{ prethodna_strana }}">Prethodna</a>
+          </li>
+          <li style="background-color: #D97757;" class="page-item active"><a style="background-color: #D97757; border-color: #D97757;" class="page-link" href="#">{{ strana }}</a></li>
+          <li class="page-item {% if strana == total_strana %} disabled {% endif %}">
+              <a id="dugme" class="page-link" href="{{ sledeca_strana }}">Sledeca</a>
+          </li>
+      </ul>
+    </nav> 
+  
+  </div>
+
+  <div class="row">
+    <div id="naslov-tabla">
+    <div style="color: #D97757;">
+    <h3>Korisnici iz memorije</h3>
+    </div>
+    </div>
+    <table class="table">
+      
+        <tr id="tabla-th">
+          <th scope="col">Ime</th>
+          <th scope="col">Prezime</th>
+          <th scope="col">Email</th>
+          <th scope="col">Rola</th>
+          <th scope="col">Akcija</th>
+        </tr>
+      
+      <tbody>
+        {% for k in kor %}
+        <tr id="tabla-td">
+          <td>{{k.ime}}</td>
+          <td>{{k.prezime}}</td>
+          <td>{{k.email}}</td>
+          <td>{{k.rola}}</td>
+          <td class="d-flex">
+            <div class="d-flex flex-column">
+              <a href="{{ url_for('korisnik_izmena', id=k.id)}}" role="button" class="text-warning mb-2" title="Izmeni">
+                <i class="fa-solid fa-gears"></i>
+              </a>
+              <button type="button" class="btn btn-link text-danger p-0" data-bs-toggle="modal" data-bs-target="#obrisiModalMem{{k.id}}" title="Obrisi">
+                <i class="fa-solid fa-user-minus"></i>
+              </button>
+            </div>
+            <button type="button" class="btn btn-link text-info my-auto" data-bs-toggle="modal" data-bs-target="#smestiModalMem{{k.id}}" title="Sačuvaj u bazi">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+            </button>
+          </td>
+        </tr>
+
+        
+        <div class="modal fade korisnici-modal" id="obrisiModalMem{{k.id}}" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-body">
+                Da li ste sigurni da želite da obrišete korisnika {{ k.ime }} {{ k.prezime }} iz memorije?
+              </div>
+              <div class="modal-footer">
+                <form action="{{ url_for('korisnik_brisanje', id=k.id) }}" method="POST" class="m-0">
+                  <button type="submit" class="btn btn-success">Potvrdi</button>
+                  <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Otkazi</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="modal fade korisnici-modal" id="smestiModalMem{{k.id}}" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-body">
+                Da li ste sigurni da želite da smestite korisnika {{ k.ime }} {{ k.prezime }} u bazu?
+              </div>
+              <div class="modal-footer">
+                <a href="{{ url_for('database_memorija', id=k.id) }}" class="btn btn-success">Potvrdi</a>
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Otkazi</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+</div>
+
+{% elif (rola == 'Radnik') %}
+
+<div id="prvi-stil">
+<div id="drugi-stil">
+<span style="padding-right: 5px;">●</span>
+<span style="padding-right: 5px;">●
+</span>●
+</div>
+<div id="korisnici-tabla" class="mt-0">
+  <form action="{{ url_for('render_korisnici') }}" method="POST">
+    <input type="radio" name="check" value="ID-pretraga" class="me-1" {% if sort_mode == 0 %}checked{% endif %} required><span class="text-white me-2"> ID</span>
+    <input type="radio" name="check" value="Rola-pretraga" class="me-1" {% if sort_mode == 1 %}checked{% endif %}><span class="text-white me-2"> Rola</span>
+    <input type="submit" id="dugme" value="Pretrazi" class="btn mt-0 h-1  mx-auto w-10">
+  </form>
+  <div class="row">
+  </br>
+    <div id="naslov-tabla" class="mt-3">
+    <div style="color: #D97757;">
+    <h3>Korisnici iz baze</h3>
+    </div>
+    </div>
+    <table class="table">
+      
+        <tr id="tabla-th">
+          <th scope="col">Ime</th>
+          <th scope="col">Prezime</th>
+          <th scope="col">Email</th>
+          <th scope="col">Rola</th>
+          <th scope="col">Akcija</th>
+        </tr>
+      
+      <tbody>
+       
+        {% for korisnik in korisnici %}
+        {% if (korisnik.rola == 'Radnik') or (korisnik.rola == 'Administrator') %}
+        <tr id="tabla-td">
+          <td>{{korisnik.ime}}</td>
+          <td>{{korisnik.prezime}}</td>
+          <td>{{korisnik.email}}</td>
+          <td>{{korisnik.rola}}</td>
+          <td class="d-flex">
+            <div class="d-flex flex-column">
+            <a href="#" role="button" class="text-danger mx-3" title="Nemate dozvolu">
+              <i class="fa-solid fa-bug-slash"></i>
+            </a>
+          
+            </div>
+          </td>
+        </tr>
+        {% endif %}
+        {% endfor %}
+
+        {% for korisnik in korisnici %}
+        {% if (korisnik.rola == 'Klijent') %}
+        <tr id="tabla-td">
+          <td>{{korisnik.ime}}</td>
+          <td>{{korisnik.prezime}}</td>
+          <td>{{korisnik.email}}</td>
+          <td>{{korisnik.rola}}</td>
+          <td class="d-flex">
+            <div class="d-flex flex-column">
+            <a href="{{ url_for('korisnik_izmena', id=korisnik.id)}}" role="button" class="text-warning mx-3" title="Izmeni">
+              <i class="fa-solid fa-gears"></i>
+            </a>
+            
+            <button type="button" class="btn btn-link text-danger mx-1 p-0" data-bs-toggle="modal" data-bs-target="#obrisiModalDB-KL-K{{korisnik.id}}" title="Obrisi">
+              <i class="fa-solid fa-user-minus"></i>
+            </button>
+            </div>
+          </td>
+        </tr>
+
+        
+        <div class="modal fade korisnici-modal" id="obrisiModalDB-KL-K{{korisnik.id}}" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-body">
+                Da li ste sigurni da želite da obrišete korisnika {{ korisnik.ime }} {{ korisnik.prezime }} iz baze (korisnici) i (klijenti)?
+              </div>
+              <div class="modal-footer">
+                <form action="{{ url_for('klijent_brisanje', id=korisnik.id) }}" method="POST" class="m-0">
+                  <input type="hidden" name="action" value="obrisi_klijenta_korisnika">
+                  <input type="hidden" name="next" value="korisnici">  <!--Redirect back to korisnici.html -->
+                  <button type="submit" class="btn btn-success">Potvrdi</button>
+                  <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Otkazi</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        {% endif %}
+        {% endfor %}
+        
+      </tbody>
+    </table>
+    <nav class="mb-3">
+      <ul class="pagination justify-content-center mt-0 m-0">
+          <li class="page-item {% if strana == 1 %} disabled {% endif %}">
+              <a id="dugme" class="page-link" href="{{ prethodna_strana }}">Prethodna</a>
+          </li>
+          <li style="background-color: #D97757;" class="page-item active"><a style="background-color: #D97757; border-color: #D97757;" class="page-link" href="#">{{ strana }}</a></li>
+          <li class="page-item {% if strana == total_strana %} disabled {% endif %}">
+              <a id="dugme" class="page-link" href="{{ sledeca_strana }}">Sledeca</a>
+          </li>
+      </ul>
+    </nav> 
+  </div>
+
+  <div class="row">
+    <div id="naslov-tabla">
+    <div style="color: #D97757;">
+    <h3>Korisnici iz memorije</h3>
+    </div>
+    </div>
+    <table class="table">
+      
+        <tr id="tabla-th">
+          <th scope="col">Ime</th>
+          <th scope="col">Prezime</th>
+          <th scope="col">Email</th>
+          <th scope="col">Rola</th>
+          <th scope="col">Akcija</th>
+        </tr>
+      
+      <tbody>
+        {% for k in kor %}
+        {% if (k.rola == 'Klijent') %}
+        <tr id="tabla-td">
+          <td>{{k.ime}}</td>
+          <td>{{k.prezime}}</td>
+          <td>{{k.email}}</td>
+          <td>{{k.rola}}</td>
+          <td class="d-flex">
+            <div class="d-flex flex-column">
+              <a href="{{ url_for('korisnik_izmena', id=k.id)}}" role="button" class="text-warning mx-3" title="Izmeni">
+                <i class="fa-solid fa-gears"></i>
+              </a>
+              
+              <button type="button" class="btn btn-link text-danger mx-1 p-0" data-bs-toggle="modal" data-bs-target="#obrisiModalMem{{k.id}}" title="Obrisi">
+                <i class="fa-solid fa-user-minus"></i>
+              </button>
+              </div>
+              <button type="button" class="btn btn-link text-info my-auto" data-bs-toggle="modal" data-bs-target="#smestiModalMem{{k.id}}" title="Sačuvaj u bazi">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+              </button>
+            </td>
+          </tr>
+
+          
+        <div class="modal fade korisnici-modal" id="obrisiModalMem{{k.id}}" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-body">
+                Da li ste sigurni da želite da obrišete korisnika {{ k.ime }} {{ k.prezime }} iz memorije?
+              </div>
+              <div class="modal-footer">
+                <form action="{{ url_for('korisnik_brisanje', id=k.id) }}" method="POST" class="m-0">
+                  <button type="submit" class="btn btn-success">Potvrdi</button>
+                  <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Otkazi</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="modal fade korisnici-modal" id="smestiModalMem{{k.id}}" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-body">
+                Da li ste sigurni da želite da smestite korisnika {{ k.ime }} {{ k.prezime }} u bazu?
+              </div>
+              <div class="modal-footer">
+                <a href="{{ url_for('database_memorija', id=k.id) }}" class="btn btn-success">Potvrdi</a>
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Otkazi</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {% elif (k.rola == 'Administrator' or k.rola == 'Radnik')%}
+        <tr id="tabla-td">
+          <td>{{k.ime}}</td>
+          <td>{{k.prezime}}</td>
+          <td>{{k.email}}</td>
+          <td>{{k.rola}}</td>
+          <td class="d-flex">
+            <div class="d-flex flex-column">
+            <a href="#" role="button" class="text-danger mx-3" title="Nemate dozvolu">
+              <i class="fa-solid fa-bug-slash"></i>
+            </a>
+          
+            </div>
+            </td>
+          </tr>
+        {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+</div>
+
+{% else %}
+<div>
+</div>
+{% endif %}
+
+
+<div class="mb-5">
+</div>
+{% endblock %}

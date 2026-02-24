@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container col-lg-2 col-lg-12">
+    <div id="naslov-tabla" class="my-5" style="border-color: white; background-color: #1E1E1E;">
+    <div style="color: #D97757;">
+    <h3>Dodavanje Klijenta</h3>
+    </div>
+    </div>
+
+    <form action="{{ url_for('render_klijent_korisnik_novi', id=korisnik.id) }}" method="POST" enctype="multipart/form-data">
+        <div id="naslov-tabla" class="container ms-3" style="color: white; border: 1px solid #1E1E1E;;">
+            <h4>Opste Informacije</h4>
+        </div>
+        <div class="form-group">
+            <label for="ime" id="label">Ime</label>
+            <input id="opcija" type="text" class="form-control" name="ime" value={{ korisnik.ime }} required readonly>
+        </div>
+        <div class="form-group">
+            <label for="prezime" id="label">Prezime</label>
+            <input id="opcija" type="text" class="form-control" name="prezime" value= {{ korisnik.prezime }} required readonly>
+        </div>
+        <div class="form-group">
+            <label for="email" id="label">Email</label>
+            <input id="opcija" type="text" class="form-control" name="email" value= {{ korisnik.email }} required readonly>
+        </div>
+        <div class="form-group"> 
+                <label for="slika"> 
+
+                <img id="slika-pregled" src="{{ url_for('static', filename='images/placeholder.png') }}" /> 
+                </label> 
+                <label for="slika" id="dugme" class="btn">Odaberi sliku</label> 
+                <input type="file" accept="image/*" class="custom-file-input" hidden 
+                id="slika" name="slika"> 
+        </div> 
+        <div class="form-group w-25">
+            <label for="datum_rodjenja" id="label">Datum rođenja</label>
+            <input id="opcija" type="date" class="form-control" name="datum_rodjenja" required>
+        </div>
+         <div class="form-group">
+            <label for="telefon" id="label">Telefon</label>
+            <input id="opcija" type="text" class="form-control" name="telefon" placeholder="063-3124-519" required>
+        </div>
+
+        <div id="naslov-tabla" class="container ms-3 mt-5" style="color: white; border: 1px solid #1E1E1E;;">
+            <h4>Mesto Stanovanja</h4>
+        </div>
+
+        <div class="form-group">
+            <label for="drzava" id="label">Država</label>
+            <input id="opcija" type="text" class="form-control" name="drzava" placeholder="Srbija" required>
+        </div>
+        <div class="form-group">
+            <label for="adresa" id="label">Adresa</label>
+            <input id="opcija" type="text" class="form-control" name="adresa" placeholder="Obrenovićeva 33" required>
+        </div>
+        <div class="form-group">
+            <label for="grad" id="label">Grad</label>
+            <input id="opcija" type="text" class="form-control" name="grad" placeholder="Niš" required>
+        </div>
+        <div class="form-group">
+            <label for="postanski_broj" id="label">Postanski broj</label>
+            <input id="opcija" type="text" class="form-control" name="postanski_broj" placeholder="18000" required>
+        </div>
+        
+        <div id="naslov-tabla" class="container ms-3 mt-5" style="color: white; border: 1px solid #1E1E1E;;">
+            <h4>Vozila Klijenta</h4>
+        </div>
+
+        <div class="form-group">
+            <label for="vozila" id="label">Vozila</label>
+            <input type="number" id="opcija" class="form-control w-25" name="vozila" placeholder="Broj vozila koje klijent ima" min="1" max="99" step="1" required>
+        </div>
+        <div class="form-group">
+            <label for="registracija" id="label">Registracija</label>
+            <textarea id="opcija" class="form-control" name="registracija" placeholder="Vozilo 1: AR 123-RV&#10;Vozilo 2: BG 633-RV&#10;Vozilo 3: NS 456-RV" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="tip_vozila" id="label">Tip vozila</label>
+            <textarea id="opcija" class="form-control" name="tip_vozila" placeholder="Vozilo 1: Mercedes-Benz&#10;Vozilo 2: Renault&#10;Vozilo 3: Nissan" rows="3" required></textarea>
+        </div>
+
+        <div id="naslov-tabla" class="container ms-3 mt-5" style="color: white; border: 1px solid #1E1E1E;;">
+            <h4>Radnici</h4>
+        </div>
+
+        <div class="form-group">
+        <label id="label">Broj radnika</label>
+            <input
+                style="background-color: #292929; color: white;"
+                id="broj_radnika"
+                type="number"
+                class="form-control w-25"
+                min="0"
+                step="1"
+                value="0"
+            >
+        </div>
+
+        <div id="radnik-select-container"></div>
+        
+        <input type="submit" id="dugme" value="Sacuvaj" class="btn mt-4 mb-5 d-block mx-auto w-80">
+    </form>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const brojInput = document.getElementById("broj_radnika");
+    const container = document.getElementById("radnik-select-container");
+
+    
+    const selectTemplate = `
+        <div class="form-group mt-2">
+            <label id="label" class="label">Radnik</label>
+            <select id="opcija" name="radnik_id[]" class="form-control" required>
+                <!--<option value="" disabled selected>
+                    Izaberite Radnika
+                </option> -->
+                {% for radnik in radnici %}
+                <option value="{{ radnik.id }}">
+                    ID: {{ radnik.id }} | {{ radnik.ime }} {{ radnik.prezime }} | ({{ radnik.email }}) | Telefon: {{ radnik.telefon }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    `;
+
+    brojInput.addEventListener("input", function () {
+        const broj = parseInt(brojInput.value) || 0;
+
+        
+        container.innerHTML = "";
+
+        
+        for (let i = 0; i < broj; i++) {
+            container.insertAdjacentHTML("beforeend", selectTemplate);
+        }
+    });
+});
+</script>
+
+{% endblock %}

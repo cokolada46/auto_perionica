@@ -1,0 +1,245 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container col-lg-2 col-lg-12">
+    <div id="naslov-tabla" class="my-5" style="border-color: white; background-color: #1E1E1E;">
+    <div style="color: #D97757;">
+    <h3>Izmenite Radnika</h3>
+    </div>
+    </div>
+
+    <form action="{{ url_for('render_radnik_izmena', id=radnik.id)}}" method="POST" enctype="multipart/form-data">
+        
+
+        <div id="naslov-tabla" class="container ms-3" style="color: white; border: 1px solid #1E1E1E;;">
+            <h4>Opšte Informacije</h4>
+        </div>
+        <div class="form-group">
+            <label for="ime" id="label">Ime</label>
+            <input id="opcija" type="text" class="form-control" name="ime" value={{ radnik.ime }} required readonly>
+        </div>
+        <div class="form-group">
+            <label for="prezime" id="label">Prezime</label>
+            <input id="opcija" type="text" class="form-control" name="prezime" value={{ radnik.prezime }} required readonly>
+        </div>
+        <div class="form-group">
+            <label for="email" id="label">Email</label>
+            <input id="opcija" type="text" class="form-control" name="email" value={{ radnik.email }} required readonly>
+        </div>
+        
+        <div class="form-group"> 
+                
+                <input type="hidden" name="stara_slika" value="{{ radnik.slika }}">
+
+                {% if radnik.slika %}
+                
+                <img id="slika-pregled" src="{{ url_for('static', filename='uploads/' ~ radnik.slika) }}" />
+                {% else %}
+                
+                <img id="slika-pregled" src="{{ url_for('static', filename='images/placeholder.png') }}" />
+                {% endif %}
+                </label>
+                <label for="slika" id="dugme" class="btn">Odaberi sliku</label> 
+                <input type="file" accept="image/*" class="custom-file-input" hidden 
+                id="slika" name="slika">
+        </div> 
+        <div class="form-group w-25">
+            <label for="datum_rodjenja" id="label">Datum rođenja</label>
+            <input id="opcija" type="date" class="form-control" name="datum_rodjenja" value={{ radnik.datum_rodjenja }} required >
+        </div>
+        <div class="form-group">
+            <label for="telefon" id="label">Telefon</label>
+            <input id="opcija" type="text" class="form-control" name="telefon" value={{ radnik.telefon }} required>
+        </div>
+
+        <div id="naslov-tabla" class="container ms-3 mt-5" style="color: white; border: 1px solid #1E1E1E;;">
+            <h4>Zaposlenje</h4>
+        </div>
+
+        <div class="form-group w-25">
+            <label for="datum_zaposlenja" id="label">Datum zaposlenja</label>
+            <input id="opcija" type="date" class="form-control" name="datum_zaposlenja" value ={{ radnik.datum_zaposlenja }} required>
+        </div>
+
+        <div class="form-group">
+            <label for="pozicija" id="label">Pozicija</label>
+            <select id="opcija" name="pozicija" class="form-control" required>
+                <option {% if radnik.pozicija=="" %} selected {% endif %} disabled>Izaberite poziciju</option>
+                <option {% if radnik.pozicija=="Perač" %} selected {% endif %} value="Perač">Perač
+                </option>
+                <option {% if radnik.pozicija=="Polirač" %} selected {% endif %} value="Polirač">Polirač</option>
+                <option {% if radnik.pozicija=="Usisivač" %} selected {% endif %} value="Usisivač">Usisivač</option>
+                
+            </select>
+        </div>
+            <div class="form-group">
+                <label for="radno_vreme" id="label">Radno vreme</label>
+                <select id="opcija" name="radno_vreme" class="form-control" required>
+                    <option {% if radnik.radno_vreme=="" %} selected {% endif %} disabled>Izaberite radno vreme</option>
+                    <option {% if radnik.radno_vreme=="8:30-13:30" %} selected {% endif %} value="8:30-13:30">8:30-13:30</option>
+                    <option {% if radnik.radno_vreme=="12:30-17:30" %} selected {% endif %} value="12:30-17:30">12:30-17:30</option>
+                    <option {% if radnik.radno_vreme=="17:30-22:30" %} selected {% endif %} value="17:30-22:30">17:30-22:30</option>
+                </select>
+            </div>
+
+         <div class="form-group w-25">
+            <label for="plata" id="label">Plata</label>
+            <input id="opcija" type="number" class="form-control" name="plata" min="100" max="99999" step="100" value={{ radnik.plata }} required>
+        </div>
+        
+        <div class="form-group">
+            <label for="grad" id="label">Mesto perionice</label>
+            <select id="opcija" name="grad" class="form-control" required>
+                <option {% if radnik.grad=="" %} selected {% endif %} disabled>Izaberite grad</option>
+                <option {% if radnik.grad=="Beograd" %} selected {% endif %} value="Beograd">Beograd</option>
+                <option {% if radnik.grad=="Novi Sad" %} selected {% endif %} value="Novi Sad">Novi Sad</option>
+                <option {% if radnik.grad=="Niš" %} selected {% endif %} value="Niš">Niš</option>
+                <option {% if radnik.grad=="Kragujevac" %} selected {% endif %} value="Kragujevac">Kragujevac</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="status" id="label">Status</label>
+            <select id="opcija" name="status" class="form-control" required>
+                <option {% if radnik.status=="" %} selected {% endif %} disabled>Izaberite status</option>
+                <option {% if radnik.status=="Aktivan" %} selected {% endif %} value="Aktivan">Aktivan</option>
+                <option {% if radnik.status=="Na odmogu" %} selected {% endif %} value="Na odmoru">Na odmoru</option>
+                <option {% if radnik.status=="Bolovanje" %} selected {% endif %} value="Bolovanje">Bolovanje</option>
+                <option {% if radnik.status=="Suspendovan" %} selected {% endif %} value="Suspendovan">Suspendovan</option>
+                <option {% if radnik.status=="Otpušten" %} selected {% endif %} value="Otpušten">Otpušten</option>
+                <option {% if radnik.status=="Neaktivan" %} selected {% endif %} value="Neaktivan">Neaktivan</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="napomena" id="label">Napomena</label>
+            <textarea id="opcija" class="form-control" name="napomena" rows="3">{{ radnik.napomena }}</textarea>
+        </div>
+
+        <div id="naslov-tabla" class="container ms-3 mt-5" style="color: white; border: 1px solid #1E1E1E;;">
+            <h4>Klijenti</h4>
+        </div>
+
+        <div class="container">
+        <div class="form-group">
+            <table class="table">
+      
+                <tr id="tabla-th">
+                    <th scope="col">ID</th>
+                    <th scope="col">Slika</th>
+                    <th scope="col">Ime</th>
+                    <th scope="col">Prezime</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Telefon</th>
+                    <th scope="col">Akcija</th>
+                </tr>
+      
+            <tbody>
+       
+        {% for klijent in klijenti_radnika %}
+        
+            <tr id="tabla-td">
+            <td>{{ klijent.id }}</td>
+            <td>
+                <div id="velicina-slike" class="m-0">
+                    {% if klijent.slika %}
+                        <img src="{{ url_for('static', filename='uploads/' ~ klijent.slika) }}" alt="slika" class="img-thumbnail" style="max-width:120px;" />
+                    {% else %}
+                        <img  id="placeholder-png" src="{{ url_for('static', filename='images/placeholder.png') }}" alt="placeholder" class="img-thumbnail" style="max-width:120px;" />
+                    {% endif %}
+                </div>
+          </td>
+            <td>{{klijent.ime}}</td>
+            <td>{{klijent.prezime}}</td>
+            <td>{{klijent.email}}</td>
+            <td>{{klijent.telefon}}</td>
+            <td>
+                
+                
+                <button type="button" class="btn btn-link text-danger p-0 mx-3" data-bs-toggle="modal" data-bs-target="#obrisiModalDB-Obrisi-Radnik_Klijent"
+                data-id-prvi="{{ klijent.id }}" data-ime="{{ klijent.ime }}" data-prezime="{{ klijent.prezime }}" data-id-drugi="{{ radnik.id }}" title="Obrisi">
+                <i class="fa-solid fa-user-minus"></i>
+                </button>
+                
+            </td>
+            </tr>
+        
+        {% endfor %}
+        
+            </tbody>
+            </table>
+
+        </div>
+        </div>
+
+        <div class="form-group">
+        <label id="label">Broj klijenata</label>
+            <input
+                style="background-color: #292929; color: white;"
+                id="broj_klijenata"
+                type="number"
+                class="form-control w-25"
+                min="0"
+                step="1"
+                value="0"
+            >
+        </div>
+
+        <div id="klijent-select-container"></div>
+        <input type="submit" id="dugme" value="Sacuvaj" class="btn mt-4 mb-5 d-block mx-auto w-80">
+    </form>
+</div>
+
+   
+<div class="modal fade korisnici-modal" id="obrisiModalDB-Obrisi-Radnik_Klijent" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body" id="modalBodyText">
+        <!-- Text se unosi dinamicno -->
+      </div>
+      <div class="modal-footer">
+        <form id="deleteForm" method="POST" action="">
+          <button type="submit" class="btn btn-success">Potvrdi</button>
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Otkazi</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const brojInput = document.getElementById("broj_klijenata");
+    const container = document.getElementById("klijent-select-container");
+
+    
+    const selectTemplate = `
+        <div class="form-group mt-2">
+            <label id="label" class="label">Klijent</label>
+            <select id="opcija" name="klijent_id[]" class="form-control" required>
+                <!--<option value="" disabled selected>
+                    Izaberite klijenta
+                </option> -->
+                {% for klijent in klijenti %}
+                <option value="{{ klijent.id }}">
+                    ID: {{ klijent.id }} | {{ klijent.ime }} {{ klijent.prezime }} | ({{ klijent.email }}) | Telefon: {{ klijent.telefon }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    `;
+
+    brojInput.addEventListener("input", function () {
+        const broj = parseInt(brojInput.value) || 0;
+
+        
+        container.innerHTML = "";
+
+        
+        for (let i = 0; i < broj; i++) {
+            container.insertAdjacentHTML("beforeend", selectTemplate);
+        }
+    });
+});
+</script>
+
+{% endblock %}
