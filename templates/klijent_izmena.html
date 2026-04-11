@@ -28,6 +28,8 @@
         <div class="form-group"> 
                  <label for="slika"> 
 
+                <input type="hidden" name="stara_slika" value="{{ klijent.slika }}">
+
                 {% if klijent.slika %}
                 
                 <img id="slika-pregled" src="{{ url_for('static', filename='uploads/' ~ klijent.slika) }}" />
